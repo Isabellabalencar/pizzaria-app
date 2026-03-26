@@ -1,0 +1,30 @@
+[build]
+  command   = "vite build"
+  publish   = "dist"
+
+# Redirecionar todas as rotas para index.html (necessário para React Router)
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# Cabeçalhos para o Service Worker
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control        = "public, max-age=0, must-revalidate"
+    Service-Worker-Allowed = "/"
+
+# Cabeçalhos para o Manifest
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Cabeçalhos de segurança globais
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options        = "DENY"
+    X-XSS-Protection       = "1; mode=block"

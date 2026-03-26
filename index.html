@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- PWA - Identidade -->
+    <title>Pizzaria Alencar</title>
+    <meta name="application-name" content="Pizzaria Alencar" />
+    <meta name="description" content="Peça a sua pizza favorita com entrega em casa." />
+
+    <!-- PWA - Cores e Tema -->
+    <meta name="theme-color" content="#d2b066" />
+    <meta name="background-color" content="#0d0d0d" />
+    <meta name="msapplication-TileColor" content="#0d0d0d" />
+
+    <!-- PWA - Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- PWA - iOS (Apple) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Alencar" />
+    <link rel="apple-touch-icon" href="/icon-512.svg" />
+    <link rel="apple-touch-startup-image" href="/icon-512.svg" />
+
+    <!-- PWA - Android / Chrome -->
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Ícone standard -->
+    <link rel="icon" type="image/svg+xml" href="/icon-192.svg" />
+
+    <!-- Prevenir zoom em inputs no iOS -->
+    <style>
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      html, body {
+        overscroll-behavior: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Registar Service Worker -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then(function (reg) {
+              console.log('Service Worker registado com sucesso:', reg.scope);
+            })
+            .catch(function (err) {
+              console.warn('Falha ao registar Service Worker:', err);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#0d0d0d"/>
+  <circle cx="256" cy="248" r="172" fill="#1a1400" stroke="#d2b066" stroke-width="4"/>
+  <!-- Pizza slice shape -->
+  <path d="M256 96 L402 352 L110 352 Z" fill="#b8933a" opacity="0.15"/>
+  <path d="M256 96 L402 352 L110 352 Z" fill="none" stroke="#d2b066" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Inner lines -->
+  <line x1="256" y1="96" x2="110" y2="352" stroke="#d2b066" stroke-width="3" opacity="0.5"/>
+  <line x1="256" y1="96" x2="402" y2="352" stroke="#d2b066" stroke-width="3" opacity="0.5"/>
+  <line x1="110" y1="352" x2="402" y2="352" stroke="#d2b066" stroke-width="3" opacity="0.5"/>
+  <!-- Toppings -->
+  <circle cx="256" cy="228" r="13" fill="#d2b066" opacity="0.85"/>
+  <circle cx="214" cy="290" r="11" fill="#d2b066" opacity="0.65"/>
+  <circle cx="298" cy="290" r="11" fill="#d2b066" opacity="0.65"/>
+  <circle cx="256" cy="320" r="9" fill="#d2b066" opacity="0.5"/>
+  <circle cx="178" cy="330" r="7" fill="#d2b066" opacity="0.4"/>
+  <circle cx="334" cy="330" r="7" fill="#d2b066" opacity="0.4"/>
+  <!-- Letter A (Alencar) -->
+  <text x="256" y="444" font-family="Georgia, serif" font-size="42" fill="#d2b066" text-anchor="middle" letter-spacing="10" opacity="0.9">ALENCAR</text>
+</svg>
